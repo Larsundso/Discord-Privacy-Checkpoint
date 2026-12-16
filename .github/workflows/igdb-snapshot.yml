@@ -1,0 +1,45 @@
+# Weekly refresh of public/igdb-games.txt (the game list the browser matches detected apps against).
+# Needs repository secrets IGDB_CLIENT_ID and IGDB_CLIENT_SECRET (Settings > Secrets and variables > Actions).
+# The secrets only reach this job; the committed file holds game names and nothing else.
+name: Refresh IGDB game list
+
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: igdb-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Download game names from IGDB
+        run: node scripts/igdb-snapshot.mjs
+        env:
+          IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+          IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+      - name: Sanity check
+        # a truncated or failed download must never replace a good list
+        run: |
+          n=$(wc -l < public/igdb-games.txt)
+          echo "$n names"
+          test "$n" -gt 100000
+      - name: Commit if changed
+        run: |
+          git add public/igdb-games.txt
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh IGDB game list"
+          git push

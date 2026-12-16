@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy policy · Lookback</title>
+    <meta name="description" content="Lookback collects and stores nothing. This page explains how each stat in your Discord recap is computed from your own data package.">
+    <link rel="canonical" href="%VITE_SITE_URL%/privacy/">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/privacy.css">
+  </head>
+  <body>
+    <main class="policy">
+      <p class="kicker"><a href="../">Lookback</a> · Privacy policy</p>
+      <h1>Lookback collects and stores nothing.</h1>
+      <p class="lede">There is no server code, database, account system, analytics or cookie behind this site. Your data package is read by your own browser, and the results disappear when you close the tab.</p>
+      <p class="updated">Last updated: 16 December 2026</p>
+
+      <section>
+        <h2>What happens to your data package</h2>
+        <ul>
+          <li>You pick your <code>package.zip</code> (or an extracted folder). The browser lets the page read that file and nothing else.</li>
+          <li>A Web Worker (a background thread of this same tab) reads the zip piece by piece, so even a package of many gigabytes never has to fit into memory.</li>
+          <li>Only the counts listed below are kept while the tab is open. Lookback writes nothing to cookies, local storage or any other browser storage.</li>
+          <li>The share image is drawn on your device. It is copied to your clipboard or saved as a file only when you click the button for that.</li>
+          <li>The published page carries a Content Security Policy, an instruction that makes your browser itself block connections the page is not allowed to make. You can check it in your browser's developer tools, and the full <a href="https://github.com/Larsundso/Discord-Privacy-Checkpoint" target="_blank" rel="noopener noreferrer">source code is on GitHub</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How every stat is computed</h2>
+        <p>All times are converted to your browser's time zone, and only the year you picked is counted.</p>
+        <dl>
+          <dt>Messages and words</dt>
+          <dd>Counted from <code>Messages/*/messages.json</code>, the messages you sent. Words are the pieces of text between spaces. Messages you deleted are not in the package, so they are not counted.</dd>
+          <dt>Minutes in voice</dt>
+          <dd>Summed from the <code>leave_voice_channel</code> events in your activity logs, which record how long each voice session lasted. Duplicate events are removed, and overlapping sessions (for example phone and PC in the same call) are merged so no minute counts twice. A session counts in the year it ended.</dd>
+          <dt>Peak voice hour</dt>
+          <dd>The same voice sessions, split minute by minute into the 24 hours of the day.</dd>
+          <dt>Top servers</dt>
+          <dd>Your messages per server plus your voice minutes per server, ranked by the two together. Server names come from the package. A server you have left shows without its name.</dd>
+          <dt>Emoji</dt>
+          <dd>Every emoji in the text of your messages: standard emoji and custom server emoji, which the package stores as <code>&lt;:name:id&gt;</code>. Reactions are not included.</dd>
+          <dt>Games and hours played</dt>
+          <dd>The Discord desktop app logs which game is running roughly every 15 minutes (<code>client_heartbeat</code> events). Each 15-minute slot with a game counts as a quarter of an hour. Discord also detects apps that are not games (VR helpers, overlays, voice changers, editors). Only apps whose name appears in a copy of the IGDB game database that ships with this page are counted as games; the check happens on your device, and your app names are never sent anywhere. Games played while Discord was closed or only open on your phone are not recorded, so they cannot be counted.</dd>
+          <dt>Days you played a game</dt>
+          <dd>Calendar days with at least one of those game slots.</dd>
+          <dt>Days on Discord</dt>
+          <dd>Calendar days with any sign of activity: a message you sent, a voice session, a session start or an app heartbeat.</dd>
+          <dt>Your people</dt>
+          <dd>People ranked by how many messages you sent them in one-to-one DMs. Their call hours are your voice time in DM and group calls with them. Server voice channels do not record who else was there, so time spent together in servers cannot be counted.</dd>
+          <dt>Your profile</dt>
+          <dd>Your display name and username from <code>Account/user.json</code>, and your avatar from <code>Account/avatar.png</code>, both inside your package.</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>The two things outside Lookback's control</h2>
+        <dl>
+          <dt>Custom emoji images (optional, on by default)</dt>
+          <dd>The package contains the ID of each custom emoji but not its picture. With the toggle on the start page switched on, your browser loads the pictures of the custom emoji shown in your recap directly from Discord's image server (<code>cdn.discordapp.com</code>), without cookies or referrer. Discord receives what every image request carries: your IP address, the emoji IDs requested, your browser's standard headers and an <code>Origin</code> header naming this site. Nothing from your data package is sent. Switch the toggle off and the page makes no request to Discord at all.</dd>
+          <dt>The web host: Cloudflare Pages</dt>
+          <dd>The site is served by Cloudflare Pages. To deliver and protect the page's files, Cloudflare processes the usual request data, such as your IP address, browser type and the time of the request. How Cloudflare handles that data is set out in the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare privacy policy</a>. Lookback has no analytics switched on there and never reads those records. Your data package is never sent to Cloudflare.</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Questions</h2>
+        <p>Lookback is an independent project and is not affiliated with or endorsed by Discord. For questions or corrections, open an issue on <a href="https://github.com/Larsundso/Discord-Privacy-Checkpoint/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      </section>
+
+      <p class="back"><a class="btn" href="../">Back to Lookback</a></p>
+    </main>
+  </body>
+</html>

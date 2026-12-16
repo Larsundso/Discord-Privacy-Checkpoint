@@ -1,0 +1,83 @@
+<!-- Source of public/og.png, the 1200x630 link preview image. Original artwork, no Discord assets.
+     To re-render after editing, take a headless Chromium screenshot of this file from the project root.
+     Flags, each with a double dash in front (XML comments cannot contain one):
+       msedge headless hide-scrollbars force-device-scale-factor=1 window-size=1200,630 screenshot=public/og.png scripts/og.svg
+     Fonts come from the machine that renders it (Impact, Cascadia Mono, Segoe UI); the PNG is what ships. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.1" fill="#f1f3e8" fill-opacity="0.1"/>
+    </pattern>
+    <pattern id="screen" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="1.9" fill="#c8ff2e" fill-opacity="0.34"/>
+      <circle cx="10.5" cy="10.5" r="1.9" fill="#c8ff2e" fill-opacity="0.34"/>
+    </pattern>
+    <pattern id="ink" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.4" fill="#0a0b08" fill-opacity="0.26"/>
+      <circle cx="7.5" cy="7.5" r="1.4" fill="#0a0b08" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="bl" cx="0" cy="1" r="0.62"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="tr" cx="1" cy="0" r="0.5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="fadebl"><rect width="1200" height="630" fill="url(#bl)"/></mask>
+    <mask id="fadetr"><rect width="1200" height="630" fill="url(#tr)"/></mask>
+    <linearGradient id="sweep" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0.3" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <mask id="cardfade"><rect width="270" height="390" fill="url(#sweep)"/></mask>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0a0b08"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#screen)" mask="url(#fadebl)"/>
+  <rect width="1200" height="630" fill="url(#screen)" mask="url(#fadetr)"/>
+
+  <!-- brand -->
+  <rect x="70" y="59" width="13" height="18" fill="#0a0b08" stroke="#c8ff2e" stroke-width="1.5"/>
+  <rect x="64" y="53" width="13" height="18" fill="#c8ff2e"/>
+  <text x="96" y="76" font-family="Impact, Haettenschweiler, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="1" fill="#c8ff2e">LOOKBACK</text>
+
+  <!-- kicker -->
+  <rect x="65" y="139" width="372" height="38" fill="#0a0b08" stroke="#c8ff2e" stroke-width="2"/>
+  <text x="251" y="164" text-anchor="middle" font-family="'Cascadia Mono', Consolas, monospace" font-weight="700" font-size="17" letter-spacing="2.4" fill="#c8ff2e">DISCORD PRIVACY CHECKPOINT</text>
+
+  <!-- headline: second line is outlined, like the start screen -->
+  <g font-family="Impact, Haettenschweiler, 'Arial Narrow', sans-serif" font-size="118">
+    <text x="60" y="296" fill="#c8ff2e">STATS HIDDEN?</text>
+    <text x="62" y="408" fill="#0a0b08" stroke="#c8ff2e" stroke-width="5" paint-order="stroke" stroke-linejoin="round">NOT ANYMORE.</text>
+  </g>
+
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="27" fill="#f1f3e8">
+    <text x="64" y="470">Your Discord year, rebuilt from your own data package.</text>
+    <text x="64" y="508">Counted in your browser. Nothing uploaded.</text>
+  </g>
+  <text x="64" y="578" font-family="'Cascadia Mono', Consolas, monospace" font-weight="700" font-size="14" letter-spacing="2" fill="#9a9f8c">INDEPENDENT PROJECT. NOT AFFILIATED WITH DISCORD.</text>
+
+  <!-- exhibit card: a recap with the numbers blacked out -->
+  <g transform="translate(868 104) rotate(3)">
+    <rect x="14" y="14" width="270" height="390" fill="#0a0b08" stroke="#c8ff2e" stroke-width="2"/>
+    <rect width="270" height="390" fill="#c8ff2e"/>
+    <rect width="270" height="390" fill="url(#ink)" mask="url(#cardfade)"/>
+    <g font-family="'Cascadia Mono', Consolas, monospace" font-weight="700" font-size="12" letter-spacing="1.7" fill="#0a0b08">
+      <text x="16" y="28">EXHIBIT A</text>
+      <text x="254" y="28" text-anchor="end">PRIVACY EDITION</text>
+      <text x="16" y="71">MESSAGES SENT</text>
+      <text x="16" y="125">HOURS IN VOICE</text>
+      <text x="16" y="179">TOP SERVER</text>
+      <text x="16" y="233">TOP EMOJI</text>
+      <text x="16" y="287">MOST PLAYED</text>
+      <text x="16" y="339">CONSOLATION PRIZE</text>
+    </g>
+    <g fill="#0a0b08">
+      <rect y="44" width="270" height="2"/>
+      <rect x="16" y="80" width="176" height="18"/>
+      <rect x="16" y="134" width="110" height="18"/>
+      <rect x="16" y="188" width="238" height="18"/>
+      <rect x="16" y="242" width="66" height="18"/>
+      <rect x="16" y="296" width="148" height="18"/>
+      <rect y="320" width="270" height="2"/>
+      <!-- barcode -->
+      <rect x="196" y="350" width="5" height="26"/><rect x="204" y="350" width="2" height="26"/><rect x="212" y="350" width="7" height="26"/>
+      <rect x="222" y="350" width="2" height="26"/><rect x="227" y="350" width="5" height="26"/><rect x="235" y="350" width="2" height="26"/>
+      <rect x="240" y="350" width="7" height="26"/><rect x="250" y="350" width="4" height="26"/>
+    </g>
+    <text x="15" y="376" font-family="Impact, Haettenschweiler, 'Arial Narrow', sans-serif" font-size="28" fill="#0a0b08">ONE CHARACTER</text>
+  </g>
+</svg>

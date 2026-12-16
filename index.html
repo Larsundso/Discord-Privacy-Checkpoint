@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Discord Privacy Checkpoint: see your hidden stats | Lookback</title>
+    <meta name="description" content="Discord Checkpoint hides your stats once you opt out of personalization, yet keeps logging you. Lookback rebuilds the recap from your data package.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0a0b08">
+    <link rel="canonical" href="%VITE_SITE_URL%/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lookback">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Discord Checkpoint stats hidden? See them anyway.">
+    <meta property="og:description" content="Discord Checkpoint hides your stats once you opt out of personalization, yet keeps logging you. Lookback rebuilds the recap from your data package.">
+    <meta property="og:url" content="%VITE_SITE_URL%/">
+    <meta property="og:image" content="%VITE_SITE_URL%/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lookback. Stats hidden? Not anymore. Your Discord year, rebuilt from your own data package.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/seo.css">
+    <!-- Structured data. The FAQPage block mirrors the visible FAQ below word for word; change both together. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Lookback",
+      "alternateName": "Discord Privacy Checkpoint",
+      "url": "%VITE_SITE_URL%/",
+      "image": "%VITE_SITE_URL%/og.png",
+      "description": "A Discord year in review for people whose Checkpoint stats are hidden. Lookback builds the recap from your Discord data package on your own device.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a current browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Messages sent and words typed",
+        "Voice minutes and peak hour",
+        "Top servers",
+        "Top emoji",
+        "Games played and hours",
+        "Days you played",
+        "Your people",
+        "Computed on your own device"
+      ],
+      "sameAs": "https://github.com/Larsundso/Discord-Privacy-Checkpoint"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Discord Checkpoint say my stats are hidden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Checkpoint only shows personal stats to accounts that had \"Use data to personalize my Discord experience\" switched on under User Settings, Data & Privacy. With it off, Checkpoint 2026 shows a note about your privacy settings and a character to customize where your numbers would be. The data behind those numbers is still on Discord's servers, and your data package contains it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I turn the setting back on to get my Checkpoint stats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press coverage of Checkpoint 2026 reports that switching it back on does not restore the year's stats, because the setting had to be on while they were collected. Lookback ignores the setting and works from your data package."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get my Discord data package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Request it under User Settings, Data & Privacy, Request all of my data, and include everything. Discord emails you a download link, and its privacy policy allows itself up to 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Lookback safe, and is anything uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your package never leaves your device. Lookback has no accounts, analytics or cookies. Its Content Security Policy only lets the page load files from this site and, if you allow it, custom emoji pictures from Discord's CDN. The privacy policy explains how each stat is computed, and the source code is on GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work if I turned off Discord's data collection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, that is who it is for. Turning off personalization does not stop Discord from logging your activity, so your package still holds your messages, voice sessions and detected games. Lookback never signs in to Discord and works from that package alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a Discord Wrapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discord's yearly recap is called Checkpoint and lives inside the Discord app. Lookback is an independent alternative built on your data package, so it also works for people whose Checkpoint stats are hidden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I look back on earlier years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pick any year back to 2015 on the start screen, and Lookback counts whatever your package holds for it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Lookback affiliated with Discord?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lookback is an independent project with no connection to Discord Inc. The names Discord and Checkpoint only describe what it works with."
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <header class="brand">Lookback <small class="ai-note">Built with AI (Claude)</small></header>
+    <main id="app">
+      <section class="start">
+        <div class="intro">
+          <p class="kicker">Private yearly recap</p>
+          <h1>Your Discord Checkpoint, <em>without the tracking.</em></h1>
+          <p class="lede">Discord hides your Checkpoint stats once you opt out of personalization, but your data package still holds every one of them. Drop it below and Lookback counts them on your device.</p>
+          <a class="src" href="https://github.com/Larsundso/Discord-Privacy-Checkpoint" target="_blank" rel="noopener noreferrer">View source</a>
+          <a class="src" href="privacy/">Privacy policy</a>
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="zip" class="sr" accept=".zip,application/zip">
+          <span class="strip"><span>No. 00</span><span>Insert package</span></span>
+          <span class="slot">
+            <i class="arrow" aria-hidden="true"></i>
+            <strong>Choose <code>package.zip</code></strong>
+            <span>or drop it here</span>
+          </span>
+          <span class="strip foot"><span>Stays on this device</span></span>
+        </label>
+        <div class="tools">
+          <div class="row">
+            <label class="ghost">
+              <input type="file" id="folder" class="sr" webkitdirectory>
+              Use an extracted folder instead
+            </label>
+            <label class="year">Year <select id="year"></select></label>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="emoji" checked>
+            <span>Show custom emoji images<small>Fetched from Discord's CDN. With this off, the page makes no outside requests.</small></span>
+          </label>
+          <div class="progress" id="progress" hidden>
+            <div class="bar"><span id="bar"></span></div>
+            <p id="status" aria-live="polite"></p>
+          </div>
+          <p class="error" id="error" role="alert" hidden></p>
+          <details class="how">
+            <summary>How do I get my data package?</summary>
+            <p>In Discord: User Settings, Data &amp; Privacy, Request all of my data. Discord emails you a download link; its privacy policy allows up to 30 days. Reading a large package takes a few minutes.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <!-- Static copy for readers and search engines. src/seo.css hides it once the recap is running. -->
+    <article class="seo" id="about">
+      <a class="seo-peek" href="#why">Checkpoint stats hidden? Read on</a>
+
+      <section class="seo-why" id="why">
+        <div class="seo-copy">
+          <p class="kicker">Discord Privacy Checkpoint</p>
+          <h2>Discord Checkpoint hid your stats. Your data package kept them.</h2>
+          <p>Checkpoint is Discord's year in review: messages, voice time, top servers, emoji and games. Accounts with "Use data to personalize my Discord experience" switched off get a note about their privacy settings where the numbers should be, and a character to dress up.</p>
+          <p class="seo-quip">The note reads as if Discord had nothing to show you. Your data package says otherwise. With personalization off, Discord leaves out the folders it labels Analytics and Modelling and still exports the activity logs it files under Reporting and Trust &amp; Safety. Those logs hold every message you sent, every voice session with its length and a heartbeat every 15 minutes naming the game you had open, each one tagged with your city and internet provider. Opting out switched off your recap and left the logging running.</p>
+          <p>Lookback reads that package and deals out the recap card by card. The counting happens in your browser.</p>
+        </div>
+        <figure class="seo-exhibit">
+          <div class="seo-slip">
+            <p><span>Exhibit A</span><span>Privacy edition</span></p>
+            <dl>
+              <div><dt>Messages sent</dt><dd><span class="sr">hidden</span></dd></div>
+              <div><dt>Hours in voice</dt><dd><span class="sr">hidden</span></dd></div>
+              <div><dt>Top server</dt><dd><span class="sr">hidden</span></dd></div>
+              <div><dt>Top emoji</dt><dd><span class="sr">hidden</span></dd></div>
+              <div><dt>Most played</dt><dd><span class="sr">hidden</span></dd></div>
+            </dl>
+            <p><span>Consolation prize</span><b>One character</b></p>
+          </div>
+          <figcaption>Our sketch of a recap with the numbers taken out.</figcaption>
+        </figure>
+      </section>
+
+      <section id="how">
+        <p class="kicker">How it works</p>
+        <h2>From Discord data package to yearly recap</h2>
+        <ol class="seo-steps">
+          <li>
+            <h3>Request your data package</h3>
+            <p>In Discord, open User Settings, then Data &amp; Privacy, and choose Request all of my data. On desktop the button is called Request Data and lets you pick what to include. Take everything, because Lookback reads your account, messages, servers and activity.</p>
+          </li>
+          <li>
+            <h3>Drop the zip into Lookback</h3>
+            <p>Drop <code>package.zip</code> on the card at the top, or choose an extracted folder, then pick a year. Big packages take a few minutes, since the activity logs can run to several gigabytes.</p>
+          </li>
+          <li>
+            <h3>Read it on your own device</h3>
+            <p>Lookback unzips and counts the package in your browser. A Content Security Policy makes the browser block any connection the page has no permission for. The only outside one it permits is optional: custom emoji pictures from Discord's CDN, behind the Show custom emoji images switch.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="stats">
+        <p class="kicker">What you get</p>
+        <h2>Your Discord year in review, stat by stat</h2>
+        <p>Lookback is a Discord data package analyzer built for one thing, the recap. It counts these stats for the year you pick.</p>
+        <dl class="seo-sheet">
+          <div><dt>Messages sent</dt><dd>Every message you sent that year, across servers and DMs.</dd></div>
+          <div><dt>Words typed</dt><dd>Your word count, converted into paperback pages for scale.</dd></div>
+          <div><dt>Voice minutes and peak hour</dt><dd>Your total time in voice, with an hour by hour chart of when you were usually in a call.</dd></div>
+          <div><dt>Top servers</dt><dd>Your five busiest servers, ranked by messages and voice time.</dd></div>
+          <div><dt>Top emoji</dt><dd>The five emoji you used most, custom ones included.</dd></div>
+          <div><dt>Games played and hours</dt><dd>How many games Discord detected on your computer, checked against the IGDB game database so tools and utilities drop out, with estimated hours for your top five.</dd></div>
+          <div><dt>Days you played</dt><dd>The number of days on which a game was running.</dd></div>
+          <div><dt>Your people</dt><dd>The three people you sent the most DMs to, with the hours you spent in calls together.</dd></div>
+        </dl>
+      </section>
+
+      <section class="seo-faq" id="faq">
+        <p class="kicker">FAQ</p>
+        <h2>Discord Checkpoint, privacy settings and your data package</h2>
+        <div>
+          <details open>
+            <summary><h3>Why does Discord Checkpoint say my stats are hidden?</h3></summary>
+            <p>Checkpoint only shows personal stats to accounts that had "Use data to personalize my Discord experience" switched on under User Settings, Data &amp; Privacy. With it off, Checkpoint 2026 shows a note about your privacy settings and a character to customize where your numbers would be. The data behind those numbers is still on Discord's servers, and your data package contains it.</p>
+          </details>
+          <details>
+            <summary><h3>Can I turn the setting back on to get my Checkpoint stats?</h3></summary>
+            <p>Press coverage of Checkpoint 2026 reports that switching it back on does not restore the year's stats, because the setting had to be on while they were collected. Lookback ignores the setting and works from your data package.</p>
+          </details>
+          <details>
+            <summary><h3>How do I get my Discord data package?</h3></summary>
+            <p>Request it under User Settings, Data &amp; Privacy, Request all of my data, and include everything. Discord emails you a download link, and its privacy policy allows itself up to 30 days.</p>
+          </details>
+          <details>
+            <summary><h3>Is Lookback safe, and is anything uploaded?</h3></summary>
+            <p>Your package never leaves your device. Lookback has no accounts, analytics or cookies. Its Content Security Policy only lets the page load files from this site and, if you allow it, custom emoji pictures from Discord's CDN. The <a href="privacy/">privacy policy</a> explains how each stat is computed, and the source code is on GitHub.</p>
+          </details>
+          <details>
+            <summary><h3>Does it work if I turned off Discord's data collection?</h3></summary>
+            <p>Yes, that is who it is for. Turning off personalization does not stop Discord from logging your activity, so your package still holds your messages, voice sessions and detected games. Lookback never signs in to Discord and works from that package alone.</p>
+          </details>
+          <details>
+            <summary><h3>Is there a Discord Wrapped?</h3></summary>
+            <p>Discord's yearly recap is called Checkpoint and lives inside the Discord app. Lookback is an independent alternative built on your data package, so it also works for people whose Checkpoint stats are hidden.</p>
+          </details>
+          <details>
+            <summary><h3>Can I look back on earlier years?</h3></summary>
+            <p>Yes. Pick any year back to 2015 on the start screen, and Lookback counts whatever your package holds for it.</p>
+          </details>
+          <details>
+            <summary><h3>Is Lookback affiliated with Discord?</h3></summary>
+            <p>No. Lookback is an independent project with no connection to Discord Inc. The names Discord and Checkpoint only describe what it works with.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="seo-foot">
+        <a class="btn" href="#app">Drop in your data package</a>
+        <p>Lookback is an independent project, not affiliated with or endorsed by Discord Inc.</p>
+        <p><a href="https://github.com/Larsundso/Discord-Privacy-Checkpoint" target="_blank" rel="noopener noreferrer">Source code on GitHub</a> · <a href="privacy/">Privacy policy and how each stat is computed</a></p>
+      </footer>
+    </article>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

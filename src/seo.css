@@ -1,0 +1,104 @@
+/* Crawlable copy below the start screen: the why, the how, the stats and the FAQ.
+   It is plain HTML in index.html. CSS alone hides it once the recap takes over #app. */
+body:has(.story) .seo { display: none; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.seo {
+  max-width: 1240px; margin: -52px auto 0; padding: 0 var(--gutter) 96px;
+  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(76px, 10vw, 128px);
+}
+.seo section { display: grid; justify-items: start; row-gap: 30px; scroll-margin-top: 36px; }
+.seo h2 { max-width: 15em; font-size: clamp(2.1rem, 4.5vw, 3.7rem); }
+.seo h3 { margin: 0; }
+.seo p:where(:not(.kicker)) { margin: 0; max-width: 35rem; font-size: 1.05rem; line-height: 1.6; } /* :where keeps this as easy to override as ".seo p" */
+.seo code { color: var(--accent); }
+.seo a { color: var(--accent); text-underline-offset: 3px; }
+
+/* tab poking up into the start screen's bottom padding, so the first viewport hints at more below */
+.seo .seo-peek {
+  justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px 8px;
+  border: 2px solid var(--accent); background: var(--bg);
+  font: 700 0.74rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+}
+.seo-peek::before { /* stepped pixel arrow, pointing down */
+  content: ''; width: 10px; aspect-ratio: 7 / 8; background: currentColor;
+  clip-path: polygon(28.57% 0, 71.43% 0, 71.43% 50%, 100% 50%, 100% 62.5%, 85.71% 62.5%, 85.71% 75%, 71.43% 75%, 71.43% 87.5%, 57.14% 87.5%, 57.14% 100%, 42.86% 100%, 42.86% 87.5%, 28.57% 87.5%, 28.57% 75%, 14.29% 75%, 14.29% 62.5%, 0 62.5%, 0 50%, 28.57% 50%);
+}
+.seo .seo-peek:hover { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- why: the copy, next to a recap with the numbers blacked out ---------- */
+.seo .seo-why { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: 'exhibit copy'; align-items: center; column-gap: var(--gutter); }
+.seo-copy { grid-area: copy; display: grid; justify-items: start; row-gap: 20px; }
+.seo p.seo-quip { /* the punchline, on a lime sticker */
+  margin: 6px 0 10px; padding: 16px 20px 17px; background: var(--accent); color: var(--on-accent);
+  font-size: 1.14rem; font-weight: 700; line-height: 1.45; box-shadow: 8px 8px 0 -2px var(--bg), 8px 8px 0 0 var(--accent);
+}
+
+.seo-exhibit { grid-area: exhibit; justify-self: end; width: min(100%, 390px); margin: 0; display: grid; row-gap: 30px; }
+.seo-slip { position: relative; background: var(--accent); color: var(--on-accent); rotate: -1.5deg; box-shadow: 14px 14px 0 -2px var(--bg), 14px 14px 0 0 var(--accent); }
+.seo-slip::before { /* same halftone screen as the recap cards */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle, rgb(10 11 8 / 0.26) 1.3px, transparent 1.8px) 0 0 / 10px 10px,
+    radial-gradient(circle, rgb(10 11 8 / 0.26) 1.3px, transparent 1.8px) 5px 5px / 10px 10px;
+  -webkit-mask-image: linear-gradient(155deg, transparent 25%, #000 110%);
+  mask-image: linear-gradient(155deg, transparent 25%, #000 110%);
+}
+.seo-slip > * { position: relative; }
+.seo-slip > p, .seo-slip dt, .seo-exhibit figcaption { font-family: var(--mono); font-size: 0.72rem; }
+.seo-slip > p, .seo-slip dt { font-weight: 700; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; }
+.seo-slip > p { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: none; padding: 14px 18px 13px; border-bottom: 2px solid; }
+.seo-slip > p:last-child { display: grid; justify-content: start; row-gap: 9px; padding-bottom: 16px; border-top: 2px solid; border-bottom: 0; }
+.seo-slip b { font: 900 2.8rem/0.9 var(--display); font-synthesis: none; letter-spacing: 0; }
+.seo-slip dl { margin: 0; padding: 6px 18px; }
+.seo-slip dl div { display: grid; grid-template-columns: 9.6em minmax(0, 1fr); align-items: center; column-gap: 14px; padding: 16px 0; border-bottom: 2px solid rgb(10 11 8 / 0.22); }
+.seo-slip dl div:last-child { border-bottom: 0; }
+.seo-slip dd { position: relative; margin: 0; height: 20px; background: var(--on-accent); } /* the redaction bar */
+.seo-slip div:nth-child(1) dd { width: 74%; }
+.seo-slip div:nth-child(2) dd { width: 46%; }
+.seo-slip div:nth-child(4) dd { width: 28%; }
+.seo-slip div:nth-child(5) dd { width: 62%; }
+.seo-exhibit figcaption { max-width: 31em; line-height: 1.55; color: var(--dim); }
+
+/* ---------- how: three outlined steps ---------- */
+.seo-steps { justify-self: stretch; list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.seo-steps li { counter-increment: step; display: grid; align-content: start; row-gap: 12px; padding: 22px 22px 26px; border: 2px solid var(--accent); background: var(--bg); box-shadow: 7px 7px 0 var(--accent); }
+.seo-steps li::before { content: '0' counter(step); font: 900 3.6rem/0.85 var(--display); font-synthesis: none; color: var(--accent); }
+.seo-steps h3 { font: 900 1.55rem/1 var(--display); font-synthesis: none; letter-spacing: 0.01em; text-transform: uppercase; }
+.seo-steps p { font-size: 0.97rem; line-height: 1.55; }
+
+/* ---------- stats: one lime sheet, ruled like the last recap card ---------- */
+.seo-sheet {
+  justify-self: stretch; margin: 6px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+  background: var(--on-accent); color: var(--on-accent); /* the dark background shows through the gaps as rules */
+  box-shadow: 14px 14px 0 -2px var(--bg), 14px 14px 0 0 var(--accent);
+}
+.seo-sheet div { display: grid; align-content: start; row-gap: 10px; padding: 22px 20px 26px; background: var(--accent); }
+.seo-sheet dt { font: 900 1.6rem/0.95 var(--display); font-synthesis: none; text-transform: uppercase; text-wrap: balance; }
+.seo-sheet dd { margin: 0; font-size: 0.93rem; line-height: 1.45; }
+
+/* ---------- FAQ ---------- */
+.seo-faq > div { justify-self: stretch; max-width: 54rem; border-bottom: 2px solid var(--line); }
+.seo details { border-top: 2px solid var(--line); }
+.seo summary { display: flex; align-items: baseline; gap: 16px; padding: 19px 0 18px; list-style: none; cursor: pointer; }
+.seo summary::-webkit-details-marker { display: none; }
+.seo summary::before { content: '+'; flex: none; width: 0.7em; font: 700 1.35rem/1 var(--mono); color: var(--accent); transition: rotate 0.15s; }
+.seo details[open] summary::before { rotate: 45deg; }
+.seo summary h3 { font-size: 1.14rem; font-weight: 700; line-height: 1.35; }
+.seo summary:hover h3 { color: var(--accent); }
+.seo details p { max-width: 41rem; padding: 0 0 24px calc(0.945rem + 16px); color: var(--ink); }
+
+/* ---------- way back up, disclaimer, source ---------- */
+.seo-foot { display: grid; justify-items: start; row-gap: 26px; padding-top: 44px; border-top: 2px solid var(--accent); }
+.seo .seo-foot .btn { margin-bottom: 14px; text-decoration: none; }
+.seo-foot p { max-width: 46rem; font: 0.78rem/1.65 var(--mono); color: var(--dim); }
+
+@media (max-width: 820px) {
+  .seo { margin-top: -14px; padding: 0 22px 72px; }
+  .seo .seo-why { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'exhibit'; row-gap: 46px; }
+  .seo-exhibit { justify-self: center; width: min(100% - 14px, 350px); }
+  .seo-steps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .seo-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); box-shadow: 9px 9px 0 -2px var(--bg), 9px 9px 0 0 var(--accent); }
+  .seo-sheet div { padding: 18px 14px 20px; }
+  .seo-sheet dt { font-size: 1.35rem; }
+}
